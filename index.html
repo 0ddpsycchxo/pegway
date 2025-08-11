@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pegway $PGWY</title>
+    <meta name="description" content="Pegway $PGWY parody site" />
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      /* force pixel vibes */
+      html { image-rendering: pixelated; }
+    </style>
+    <!-- React and Babel -->
+    <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  </head>
+  <body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+      const { useState, useEffect, useMemo } = React;
+
+      function Pegway() {
+        const [fortune, setFortune] = useState("");
+
+        const fortunes = useMemo(() => [
+          "Buy top sell hope.",
+          "Red is just spicy green.",
+          "Close app become zen.",
+          "If dip hurts add more dip.",
+          "Your bag is your guru.",
+          "Goal is not money goal is inner peace.",
+          "Charts cannot betray you if you never look.",
+          "Hold till enlightenment or exchange delist whichever first.",
+          "Rotate coins rotate pain rotate karma.",
+          "Buy before research research later to confirm suffering.",
+        ], []);
+
+        const randomFortune = () => {
+          const pick = fortunes[Math.floor(Math.random() * fortunes.length)];
+          setFortune(pick);
+        };
+
+        useEffect(() => { randomFortune(); }, []);
+
+        return (
+          <div className="min-h-screen w-full overflow-x-hidden bg-gradient-to-br from-lime-400 via-pink-500 to-cyan-400 [filter:contrast(140%)_saturate(180%)]">
+            <ClipartSoup />
+            <main className="relative mx-auto w-full max-w-5xl px-4 py-10">
+              <section className="relative rounded-3xl border-8 border-pink-600 bg-[rgba(255,255,255,0.65)] p-6 shadow-[0_0_50px_15px_rgba(255,0,150,0.8)] [image-rendering:pixelated]">
+                <div className="flex flex-col items-center gap-4 text-center" style={{ fontFamily: '"Comic Sans MS", Impact, system-ui, cursive' }}>
+                  <div className="relative">
+                    <div className="mx-auto h-48 w-48 select-none rounded-full border-8 border-lime-500 bg-gradient-to-tr from-lime-300 via-cyan-200 to-pink-200 text-5xl font-black text-lime-700 shadow-[inset_0_0_20px_10px_rgba(0,0,0,0.3)] flex items-center justify-center [filter:blur(0.3px)]">
+                      $PGWY
+                    </div>
+                    <Sparkles />
+                  </div>
+                  <h1 className="text-5xl font-black tracking-tight text-pink-700 drop-shadow-[3px_3px_0_lime]">PEGWAY</h1>
+                  <p className="mx-auto max-w-2xl text-xl font-bold text-cyan-800 drop-shadow-[2px_2px_0_white]">
+                    “When you have nothing left to lose… you will finally be rich… in peace.”
+                  </p>
+                  <div className="mt-4 flex flex-wrap items-center justify-center gap-4">
+                    <a href="https://app.uniswap.org/#/swap?outputCurrency=PGWY" target="_blank" rel="noreferrer"
+                      className="rounded-2xl border-4 border-black bg-yellow-300 px-8 py-4 text-2xl font-black shadow-[6px_6px_0_#000] hover:translate-x-1 hover:translate-y-1 hover:shadow-[3px_3px_0_#000] active:translate-x-2 active:translate-y-2 active:shadow-[0_0_0_#000] [image-rendering:pixelated]">
+                      BUY $PGWY
+                    </a>
+                    <div className="flex items-center gap-3 text-3xl">
+                      <IconLink href="https://twitter.com" label="Twitter" icon="🐦" />
+                      <IconLink href="https://t.me" label="Telegram" icon="✈️" />
+                      <IconLink href="https://www.dextools.io" label="DexTools" icon="🧰" />
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <section className="mt-8 rounded-3xl border-8 border-cyan-500 bg-white/80 p-6 [image-rendering:pixelated]" style={{ fontFamily: '"Comic Sans MS", Impact, system-ui, cursive' }}>
+                <h2 className="mb-2 text-4xl font-black text-cyan-700 drop-shadow-[2px_2px_0_lime]">About Pegway</h2>
+                <p className="text-lg text-pink-900">
+                  Ah… young one. You chase the moon, it drifts away. In the Way of Peg, there is no chase… only stillness… and red charts. Hold your bags, watch them wither, and smile, for they are teaching you the final lesson: the market always wins, and you do not have to try.
+                </p>
+              </section>
+
+              <section className="mt-8 rounded-3xl border-8 border-yellow-400 bg-white/80 p-6 [image-rendering:pixelated]" style={{ fontFamily: '"Comic Sans MS", Impact, system-ui, cursive' }}>
+                <h2 className="mb-4 text-4xl font-black text-yellow-700 drop-shadow-[2px_2px_0_pink]">The Way of Peg</h2>
+                <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  {["Stop chasing","Let the bags rot","Find peace in red","Care less","Sleep more"].map((item, i) => (
+                    <li key={i} className="flex items-start gap-3 rounded-xl border-4 border-black bg-gradient-to-br from-pink-200 via-lime-200 to-cyan-200 p-3 text-lg font-bold shadow-[4px_4px_0_#000]">
+                      <Doodle /><span className="text-black">{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+
+              <section className="mt-8 rounded-3xl border-8 border-pink-400 bg-white/90 p-6 [image-rendering:pixelated]" style={{ fontFamily: '"Comic Sans MS", Impact, system-ui, cursive' }}>
+                <h2 className="mb-4 text-4xl font-black text-pink-700 drop-shadow-[2px_2px_0_cyan]">Tokenomics</h2>
+                <div className="grid gap-6 sm:grid-cols-2">
+                  <div className="space-y-2 text-lg">
+                    <p><span className="font-black">Total supply:</span> 69,420,000,000,000</p>
+                    <p><span className="font-black">Tax:</span> 0%</p>
+                    <p className="text-sm text-gray-700">Numbers are sacred and completely arbitrary.</p>
+                  </div>
+                  <UglyPie />
+                </div>
+              </section>
+
+              <section className="mt-8 [image-rendering:pixelated]" style={{ fontFamily: '"Comic Sans MS", Impact, system-ui, cursive' }}>
+                <div className="rounded-3xl border-8 border-black bg-[repeating-linear-gradient(0deg,#fff_0_24px,#eef_24px_48px)] p-0 shadow-[8px_8px_0_#000]">
+                  <div className="flex items-center gap-2 border-b-4 border-black bg-gradient-to-r from-gray-200 to-gray-100 px-3 py-2">
+                    <div className="h-3 w-3 rounded-full bg-red-500"></div>
+                    <div className="h-3 w-3 rounded-full bg-yellow-400"></div>
+                    <div className="h-3 w-3 rounded-full bg-green-500"></div>
+                    <span className="ml-2 text-sm font-bold">notepad_screenshot.png</span>
+                  </div>
+                  <div className="whitespace-pre-wrap px-4 py-4 text-xl">{"ROADMAP\n\nQ1: Launch coin\nQ2: Nothing happens\nQ3: Enlightenment phase\nQ4: Universal apathy achieved"}</div>
+                </div>
+              </section>
+
+              <section className="mt-8 rounded-3xl border-8 border-black bg-white/80 p-6 text-center [image-rendering:pixelated]" style={{ fontFamily: '"Comic Sans MS", Impact, system-ui, cursive' }}>
+                <h2 className="mb-2 text-4xl font-black text-lime-700 drop-shadow-[2px_2px_0_pink]">Join the Cult</h2>
+                <p className="text-lg text-gray-900">Come sit with us. We watch charts die together.</p>
+                <div className="mt-4 flex items-center justify-center gap-3 text-2xl">
+                  <IconLink href="https://t.me" label="Telegram" icon="✈️" />
+                  <IconLink href="https://twitter.com" label="Twitter" icon="🐦" />
+                </div>
+              </section>
+
+              <section className="mt-8 rounded-3xl border-8 border-yellow-500 bg-white/90 p-6 text-center [image-rendering:pixelated]" style={{ fontFamily: '"Comic Sans MS", Impact, system-ui, cursive' }}>
+                <h2 className="mb-4 text-3xl font-black text-yellow-700 drop-shadow-[2px_2px_0_black]">Pegway Fortune Generator</h2>
+                <p className="mx-auto max-w-2xl text-lg">{fortune}</p>
+                <button onClick={randomFortune} className="mt-4 rounded-2xl border-4 border-black bg-cyan-300 px-6 py-3 text-xl font-black shadow-[5px_5px_0_#000] active:translate-x-1 active:translate-y-1 active:shadow-[2px_2px_0_#000]">
+                  Give me worse advice
+                </button>
+              </section>
+
+              <section className="mt-8 rounded-3xl border-8 border-green-500 bg-white/95 p-6 [image-rendering:pixelated]" style={{ fontFamily: '"Comic Sans MS", Impact, system-ui, cursive' }}>
+                <h2 className="mb-3 text-center text-4xl font-black text-green-700 drop-shadow-[2px_2px_0_pink]">Fortune Farming</h2>
+                <p className="mx-auto mb-4 max-w-2xl text-center text-lg text-gray-900">Click your sacred bag to farm inner peace. Dump arrives whenever it wants.</p>
+                <FortuneFarming />
+              </section>
+
+              <footer className="mt-10 pb-10 text-center" style={{ fontFamily: '"Comic Sans MS", Impact, system-ui, cursive' }}>
+                <p className="text-sm text-black/80">This site is a joke. Nothing here is financial advice. Only spiritual damage.</p>
+              </footer>
+            </main>
+          </div>
+        );
+      }
+
+      function IconLink({ href, label, icon }) {
+        return (
+          <a href={href} target="_blank" rel="noreferrer"
+             className="flex items-center gap-1 rounded-xl border-4 border-black bg-white/80 px-3 py-1 font-black text-black shadow-[4px_4px_0_#000] hover:translate-x-1 hover:translate-y-1 hover:shadow-[2px_2px_0_#000]">
+            <span aria-hidden>{icon}</span><span>{label}</span>
+          </a>
+        );
+      }
+
+      function UglyPie() {
+        const size = 230; const r = size / 2; const cx = r; const cy = r;
+        const slices = [{ pct: 40, color: "#ff00aa" },{ pct: 30, color: "#00ffee" },{ pct: 20, color: "#ccff00" },{ pct: 10, color: "#ff8800" },];
+        let startAngle = 0;
+        const paths = slices.map((s, i) => {
+          const angle = (s.pct / 100) * Math.PI * 2;
+          const x1 = cx + r * Math.cos(startAngle);
+          const y1 = cy + r * Math.sin(startAngle);
+          const end = startAngle + angle;
+          const x2 = cx + r * Math.cos(end);
+          const y2 = cy + r * Math.sin(end);
+          const largeArc = angle > Math.PI ? 1 : 0;
+          const d = `M ${cx} ${cy} L ${x1} ${y1} A ${r} ${r} 0 ${largeArc} 1 ${x2} ${y2} Z`;
+          const labelAngle = startAngle + angle / 2;
+          const lx = cx + (r * 0.6) * Math.cos(labelAngle);
+          const ly = cy + (r * 0.6) * Math.sin(labelAngle);
+          startAngle += angle;
+          return (
+            <g key={i}>
+              <path d={d} fill={s.color} stroke="#000" strokeWidth={4} />
+              <text x={lx} y={ly} textAnchor="middle" dominantBaseline="middle" fontFamily="Comic Sans MS, Impact, cursive" fontSize={18} fill="#000" stroke="#fff" strokeWidth={2}>{s.pct}%</text>
+            </g>
+          );
+        });
+        return (
+          <div className="flex items-center justify-center">
+            <svg viewBox={`0 0 ${size} ${size}`} width={size} height={size}
+                 className="rounded-2xl border-4 border-black bg-white shadow-[6px_6px_0_#000] [filter:contrast(180%)_saturate(250%)]">
+              {paths}
+              <circle cx={cx} cy={cy} r={r} fill="transparent" />
+            </svg>
+          </div>
+        );
+      }
+
+      function Sparkles() {
+        const items = Array.from({ length: 18 }).map((_, i) => ({
+          id: i,
+          top: Math.random() * 140 - 20,
+          left: Math.random() * 260 - 40,
+          speed: 4 + Math.random() * 6,
+          emoji: Math.random() > 0.5 ? "✨" : "🔥",
+        }));
+        return (
+          <div className="pointer-events-none absolute inset-0">
+            {items.map((s) => (
+              <span key={s.id} className="absolute animate-[floaty_var(--t)_infinite_ease-in-out] text-2xl [text-shadow:2px_2px_0_#fff]"
+                style={{ top: s.top, left: s.left, "--t": `${s.speed}s` }}>
+                {s.emoji}
+              </span>
+            ))}
+            <style>{`@keyframes floaty { 0% { transform: translateY(0) rotate(0deg); opacity: 0.8 } 50% { transform: translateY(-10px) rotate(10deg); opacity: 1 } 100% { transform: translateY(0) rotate(0deg); opacity: 0.8 } }`}</style>
+          </div>
+        );
+      }
+
+      function Doodle() {
+        const squiggles = ["M10 10 Q 25 -5 40 10 T 70 10","M10 30 L 30 10 L 50 30 L 70 10","M10 20 C 20 40, 50 0, 70 20","M10 10 A 10 12 0 1 1 30 10","M10 25 Q 40 5 70 25",];
+        const d = squiggles[Math.floor(Math.random() * squiggles.length)];
+        const colors = ["#000", "#ff00aa", "#00aaff", "#77ff00", "#ff8800"];
+        const color = colors[Math.floor(Math.random() * colors.length)];
+        return (
+          <svg viewBox="0 0 80 40" width="80" height="40" className="shrink-0 [filter:blur(0.2px)]">
+            <rect x="0" y="0" width="80" height="40" fill="#fff" />
+            <path d={d} stroke={color} strokeWidth={4} fill="none" />
+            <circle cx="65" cy="28" r="5" fill="#888" />
+          </svg>
+        );
+      }
+
+      function ClipartSoup() {
+        return (
+          <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden opacity-80">
+            <div className="absolute left-[5%] top-[10%] text-6xl rotate-[12deg] select-none">🕊️</div>
+            <div className="absolute right-[10%] top-[20%] text-7xl -rotate-[20deg] select-none">🪙</div>
+            <div className="absolute left-[12%] bottom-[12%] text-7xl rotate-[6deg] select-none">🌅</div>
+            <div className="absolute right-[6%] bottom-[10%] text-7xl rotate-[8deg] select-none">🌌</div>
+            <div className="absolute inset-0 [background-image:linear-gradient(transparent_23px,rgba(0,0,0,0.08)_24px),linear-gradient(90deg,transparent_23px,rgba(0,0,0,0.08)_24px)] [background-size:24px_24px] mix-blend-multiply"></div>
+          </div>
+        );
+      }
+
+      function FortuneFarming() {
+        const [clicks, setClicks] = useState(0);
+        const [threshold, setThreshold] = useState(() => 15 + Math.floor(Math.random() * 45));
+        const [best, setBest] = useState(() => {
+          const v = localStorage.getItem('pgwy_best');
+          return v ? parseInt(v) : 0;
+        });
+        const [message, setMessage] = useState("");
+        const [dumped, setDumped] = useState(false);
+        const [advice, setAdvice] = useState("");
+
+        const badLines = [
+          "Close app. Become legend.",
+          "If candle is red it is shy.",
+          "Average down till soul up.",
+          "Market is teacher. Tuition is pain.",
+          "Buy silence. Sell certainty.",
+          "Only top is real. Bottom is myth.",
+          "Liquidity is a rumor.",
+          "All dips are friends till they move in.",
+          "You cannot be dumped if you are already on floor.",
+        ];
+
+        useEffect(() => {
+          setAdvice(badLines[Math.floor(Math.random() * badLines.length)]);
+        }, []);
+
+        function newThreshold() {
+          setThreshold(15 + Math.floor(Math.random() * 45));
+        }
+
+        function onClick() {
+          if (dumped) setDumped(false);
+          const next = clicks + 1;
+          if (next >= threshold) {
+            setDumped(true);
+            setMessage("Chart dumps 80%. Your wisdom increases by zero.");
+            setBest((b) => {
+              const nb = Math.max(b, clicks);
+              localStorage.setItem('pgwy_best', String(nb));
+              return nb;
+            });
+            setClicks(0);
+            newThreshold();
+            setAdvice(badLines[Math.floor(Math.random() * badLines.length)]);
+          } else {
+            setClicks(next);
+            setMessage(next % 7 === 0 ? "Green blip. Spirit remains poor." : "");
+          }
+        }
+
+        return (
+          <div className="mx-auto max-w-xl">
+            <div className="flex items-center justify-between rounded-2xl border-4 border-black bg-gradient-to-r from-lime-200 via-cyan-200 to-pink-200 p-3 shadow-[6px_6px_0_#000]">
+              <div className="text-lg font-black">Clicks: {clicks}</div>
+              <div className="text-lg font-black">Best: {best}</div>
+            </div>
+            <div className="mt-4">
+              <ProgressBar value={(clicks / threshold) * 100} />
+              <p className="mt-2 text-center text-sm text-gray-800">Dump at a random unknown time.</p>
+            </div>
+            <div className="mt-6 flex flex-col items-center">
+              <button onClick={onClick} className="relative rounded-full border-8 border-black bg-yellow-300 px-10 py-10 text-3xl font-black shadow-[10px_10px_0_#000] active:translate-x-1 active:translate-y-1 active:shadow-[6px_6px_0_#000] [image-rendering:pixelated]">
+                👜 Farm
+                {dumped && (<span className="absolute -right-4 -top-4 animate-bounce rounded-full border-4 border-black bg-red-500 px-3 py-1 text-white">DUMP</span>)}
+              </button>
+              {message && <p className="mt-3 text-center text-base">{message}</p>}
+              <p className="mt-2 text-center text-base italic">{advice}</p>
+            </div>
+          </div>
+        );
+      }
+
+      function ProgressBar({ value }) {
+        const pct = Math.max(0, Math.min(100, Math.round(value)));
+        return (
+          <div className="h-6 w-full rounded-xl border-4 border-black bg-white shadow-[4px_4px_0_#000] overflow-hidden">
+            <div className="h-full bg-gradient-to-r from-green-400 via-yellow-300 to-pink-400 [image-rendering:pixelated]" style={{ width: pct + '%' }} />
+          </div>
+        );
+      }
+
+      const root = ReactDOM.createRoot(document.getElementById("root"));
+      root.render(<Pegway />);
+    </script>
+  </body>
+</html>
